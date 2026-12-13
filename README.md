@@ -42,8 +42,8 @@
 Склонируйте репозиторий и откройте `index.html` в браузере:
 
 ```bash
-git clone https://github.com/ExperienceIV/-.git
-cd -
+git clone https://github.com/ExperienceIV/-.git snk-it
+cd snk-it
 ```
 
 Для запуска через локальный сервер можно использовать Python:
