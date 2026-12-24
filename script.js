@@ -7,6 +7,14 @@ if (menuButton && navLinks) {
     menuButton.setAttribute('aria-expanded', String(isOpen));
   });
 
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && navLinks.classList.contains('open')) {
+      navLinks.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.focus();
+    }
+  });
+
   navLinks.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
       navLinks.classList.remove('open');
