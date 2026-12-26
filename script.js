@@ -15,6 +15,17 @@ if (menuButton && navLinks) {
     }
   });
 
+  document.addEventListener('click', event => {
+    if (
+      navLinks.classList.contains('open') &&
+      !menuButton.contains(event.target) &&
+      !navLinks.contains(event.target)
+    ) {
+      navLinks.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+    }
+  });
+
   navLinks.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
       navLinks.classList.remove('open');
