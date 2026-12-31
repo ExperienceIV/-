@@ -2,6 +2,11 @@ const menuButton = document.querySelector('.menu-button');
 const navLinks = document.querySelector('.nav-links');
 
 if (menuButton && navLinks) {
+  const closeMenu = () => {
+    navLinks.classList.remove('open');
+    menuButton.setAttribute('aria-expanded', 'false');
+  };
+
   menuButton.addEventListener('click', () => {
     const isOpen = navLinks.classList.toggle('open');
     menuButton.setAttribute('aria-expanded', String(isOpen));
@@ -9,8 +14,7 @@ if (menuButton && navLinks) {
 
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && navLinks.classList.contains('open')) {
-      navLinks.classList.remove('open');
-      menuButton.setAttribute('aria-expanded', 'false');
+      closeMenu();
       menuButton.focus();
     }
   });
@@ -21,8 +25,7 @@ if (menuButton && navLinks) {
       !menuButton.contains(event.target) &&
       !navLinks.contains(event.target)
     ) {
-      navLinks.classList.remove('open');
-      menuButton.setAttribute('aria-expanded', 'false');
+      closeMenu();
     }
   });
 
@@ -30,15 +33,13 @@ if (menuButton && navLinks) {
   const mobileViewport = window.matchMedia('(max-width: 680px)');
   mobileViewport.addEventListener('change', event => {
     if (!event.matches) {
-      navLinks.classList.remove('open');
-      menuButton.setAttribute('aria-expanded', 'false');
+      closeMenu();
     }
   });
 
   navLinks.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      menuButton.setAttribute('aria-expanded', 'false');
+      closeMenu();
     });
   });
 }
